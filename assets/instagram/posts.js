@@ -2,6 +2,13 @@
 // Ne pas modifier à la main : il est réécrit à chaque nouvelle publication Instagram.
 window.INSTA_POSTS = [
     {
+        "image": "assets/instagram/18356657962269443.jpg",
+        "lien": "https://www.instagram.com/reel/DgxD8DyI3sP/",
+        "legende": "L’aftermovie de Gaïa enfin disponible ! 🍑 Retour en images sur les portes ouvertes. #naturalenergydrink #gaïa #vegan",
+        "type": "video",
+        "date": "2026-12-10T11:38:32+0000"
+    },
+    {
         "image": "assets/instagram/18141460990637206.jpg",
         "lien": "https://www.instagram.com/p/DgNTE4viAlU/",
         "legende": "La signalétique de Gaïa est prête ✨ On vous attend vendredi 27 et samedi 28 novembre au CPNV de Sainte-Croix 🍑 #Gaia #Signaletique #RollUp #Affiche #CPNV",
