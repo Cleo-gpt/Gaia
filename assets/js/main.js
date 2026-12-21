@@ -604,6 +604,47 @@ if (window.InstaGrille && document.getElementById("gaiaPosts")) {
   });
 }
 
+// ---------- Galerie : aperçu en grand ----------
+(function () {
+  const imgs = [...document.querySelectorAll(".photo-grid img")];
+  if (!imgs.length) return;
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.hidden = true;
+  box.innerHTML = '<button class="lb-btn lb-close" aria-label="Fermer">&times;</button>' +
+    '<button class="lb-btn lb-prev" aria-label="Photo précédente">&#8249;</button>' +
+    '<img class="lb-img" alt="">' +
+    '<button class="lb-btn lb-next" aria-label="Photo suivante">&#8250;</button>';
+  document.body.appendChild(box);
+  const big = box.querySelector(".lb-img");
+  let i = 0;
+  const show = (n) => {
+    i = (n + imgs.length) % imgs.length;
+    big.src = imgs[i].src;
+    big.alt = imgs[i].alt;
+  };
+  const open = (n) => { show(n); box.hidden = false; document.body.style.overflow = "hidden"; };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; };
+  imgs.forEach((img, n) => {
+    img.tabIndex = 0;
+    img.addEventListener("click", () => open(n));
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter") open(n); });
+  });
+  box.addEventListener("click", (e) => {
+    if (e.target.closest(".lb-prev")) show(i - 1);
+    else if (e.target.closest(".lb-next")) show(i + 1);
+    else if (e.target !== big) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
+
 // ---------- Démarrage ----------
 const browserLang = (navigator.language || "fr").slice(0, 2);
 setLang(store.get("gaia-lang") || (translations[browserLang] ? browserLang : "fr"));
