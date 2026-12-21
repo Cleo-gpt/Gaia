@@ -639,3 +639,8 @@ p { margin: 0; }
   .photo-grid { gap: 12px; }
 }
 .aftermovie { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #000; }
+#debrief, #galerie { position: relative; }
+#debrief { padding: 150px 0 170px; }
+#galerie { padding: 150px 0 clamp(190px, 19vw, 260px); }
+@media (max-width: 640px) { #debrief { padding: 110px 0 130px; } #galerie { padding: 110px 0 190px; } }
+#aftermovie { position: relative; padding: 70px 0 110px; }
