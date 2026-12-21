@@ -644,3 +644,15 @@ p { margin: 0; }
 #galerie { padding: 150px 0 clamp(190px, 19vw, 260px); }
 @media (max-width: 640px) { #debrief { padding: 110px 0 130px; } #galerie { padding: 110px 0 190px; } }
 #aftermovie { position: relative; padding: 70px 0 110px; }
+
+.result-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 20px; margin-bottom: 14px; }
+.result-main { margin: 0; display: grid; align-content: center; gap: 10px; text-align: center; }
+.result-goal { font-size: clamp(1.3rem, 2.2vw, 1.8rem); margin: 0; }
+.result-half { margin: 0; opacity: 0.7; }
+.result-grid .stat-card { align-content: center; }
+.result-note { font-size: 1.2rem; margin: 0 0 40px; }
+.sub-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 22px; }
+.ig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px; }
+.ig-grid .debrief-card { margin: 0; }
+.ig-grid .debrief-card h3 { text-align: center; }
+@media (max-width: 800px) { .result-grid, .ig-grid { grid-template-columns: 1fr; } }
